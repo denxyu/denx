@@ -1090,6 +1090,14 @@ html, body {
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
 
+  // Reload when another tab/frame (topbar "+", cloud sync) changes the
+  // water data, so this page never saves a stale copy over it.
+  window.addEventListener('storage', (e) => {
+    if (e.key && e.key !== LS_KEY) return;
+    state = loadState();
+    renderAll();
+  });
+
   // BOOT
   renderAll();
 })();
